@@ -39,27 +39,27 @@ Route::prefix('v1')->group(function () {
   });
 
   // Category Routes (Protected)
-  Route::middleware('auth:sanctum')->group(function () {
-    Route::apiResource('categories', CategoryController::class);
-    Route::get('categories/{id}/projects', [CategoryController::class, 'withProjectCounts']);
-  });
+  // Route::middleware('auth:sanctum')->group(function () {
+  Route::apiResource('categories', CategoryController::class);
+  Route::get('categories/{id}/projects', [CategoryController::class, 'withProjectCounts']);
+  // });
 
   // Project Routes (Protected)
-  Route::middleware('auth:sanctum')->group(function () {
-    Route::apiResource('projects', ProjectController::class);
-    Route::get('projects/category/{categoryId}', [ProjectController::class, 'byCategory']);
-    Route::get('projects/field/{field}', [ProjectController::class, 'byField']);
-    Route::get('projects/featured', [ProjectController::class, 'featured']);
-    Route::get('projects/statistics', [ProjectController::class, 'statistics']);
-  });
+  // Route::middleware('auth:sanctum')->group(function () {
+  Route::apiResource('projects', ProjectController::class);
+  Route::get('projects/category/{categoryId}', [ProjectController::class, 'byCategory']);
+  Route::get('projects/field/{field}', [ProjectController::class, 'byField']);
+  Route::get('projects/featured', [ProjectController::class, 'featured']);
+  Route::get('projects/statistics', [ProjectController::class, 'statistics']);
+  // });
 
   // Idea Routes (Protected)
-  Route::middleware('auth:sanctum')->group(function () {
-    Route::apiResource('ideas', IdeaController::class);
-    Route::get('ideas/field/{field}', [IdeaController::class, 'byField']);
-    Route::get('ideas/user/{userId}', [IdeaController::class, 'byUser']);
-    Route::get('ideas/statistics', [IdeaController::class, 'statistics']);
-  });
+  // Route::middleware('auth:sanctum')->group(function () {
+  Route::apiResource('ideas', IdeaController::class);
+  Route::get('ideas/field/{field}', [IdeaController::class, 'byField']);
+  Route::get('ideas/user/{userId}', [IdeaController::class, 'byUser']);
+  Route::get('ideas/statistics', [IdeaController::class, 'statistics']);
+  // });
 
   // User Routes (Protected)
   Route::middleware('auth:sanctum')->group(function () {
